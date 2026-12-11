@@ -1,0 +1,91 @@
+
+<section class="hero">
+  <h1>Skyline</h1>
+  <p class="tagline">
+    Live weather for any city. Powered by Open-Meteo, no API key needed.
+  </p>
+
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+
+    <input
+      type="search"
+      placeholder="Search a city, e.g. Cairo, Tokyo, Berlin"
+      aria-label="Search for a city"
+      [formControl]="searchControl"
+      />
+  </div>
+</section>
+
+<section class="results">
+  @if (loading()) {
+    <p class="state">Searching...</p>
+  }
+
+  @if (error(); as message) {
+    <p class="state error">{{ message }}</p>
+  }
+
+  @if (showEmpty()) {
+    <p class="state">No city found for “{{ term() }}”. Try a different spelling.</p>
+  }
+
+  @for (city of results(); track city.id) {
+    <a
+      class="city-row"
+      [routerLink]="['/city', city.latitude, city.longitude]"
+      [queryParams]="{ name: city.name, country: city.country }"
+      >
+        <div class="city-info">
+          <strong>{{ city.name }}</strong>
+          <span class="muted"> {{ city.admin1 ? city.admin1 + ', ' : '' }} {{ city.country }} </span>
+        </div>
+        <div class="city-actions">
+          <span class="coords">
+            {{ city.latitude.toFixed(2) }},
+            {{ city.longitude.toFixed(2) }},
+          </span>
+
+          <button
+            type="button" class="star"
+            [class.active]="favorites.has(city) ? 'Remove from saved cities' : 'Save this city'"
+            (click)="toggleFavorite(city); $event.preventDefault(); $event.stopPropagation()"
+          >
+            {{ favorites.has(city) ? '★' : '☆' }}
+          </button>
+        </div>
+    </a>
+  }
+</section>
+
+
+<section class="saved">
+  <h1>Saved cities ({{ favorites.count() }})</h1>
+
+  @if (favorites.count() === 0) {
+    <p class="state">
+      Nothing saved yet. Tap the star next to a city to keep it here.
+    </p>
+  }
+
+  <div class="saved-grid">
+    @for (city of favorites.favorites(); track city.key) {
+      <a
+        class="saved-card"
+        [routerLink]="['/city', city.latitude, city.longitude]"
+        [queryParams]="{ name: city.name, country: city.country }"
+      >
+        <strong>{{ city.name }}</strong>
+        <span class="muted">{{ city.country }}</span>
+        <button
+            type="button"
+            class="remove"
+            aria-label="Remove city"
+            (click)="favorites.remove(city.key); $event.preventDefault(); $event.stopPropagation()"
+          >
+            ✕
+          </button>
+      </a>
+    }
+  </div>
+</section>

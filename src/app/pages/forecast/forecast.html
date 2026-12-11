@@ -1,0 +1,76 @@
+
+<section class="page">
+  <a class="back" routerLink="/">All cities</a>
+
+  <header class="head">
+    <div>
+      <h1>{{ cityName() }}</h1>
+      @if (country(); as countryName) {
+        <p class="muted">{{ countryName }}</p>
+      }
+    </div>
+
+    <button
+      type="button" class="save"
+      [class.active]="saved()" (click)="toggleFavorite()"
+    >
+      {{ saved() ? '★ Saved' : '☆ Save city' }}
+    </button>
+  </header>
+
+  @if (loading()) {
+    <p class="state">Loading the forecast…</p>
+  }
+
+  @if (error(); as message) {
+    <div class="state error">
+      <p>{{ message }}</p>
+      <a class="retry" routerLink="/">Back to search</a>
+    </div>
+  }
+
+  @if (forecast(); as data) {
+    <div class="current card">
+      <div class="current-main">
+        <span class="icon">{{ describe(data.current.weather_code).icon }}</span>
+        <div>
+          <p class="temp">{{ data.current.temperature_2m | number: '1.0-1' }}°C</p>
+          <p class="muted">{{ describe(data.current.weather_code).label }}</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Humidity</dt>
+          <dd>{{ data.current.relative_humidity_2m }}%</dd>
+        </div>
+        <div>
+          <dt>Wind</dt>
+          <dd>{{ data.current.wind_speed_10m | number: '1.0-0' }} km/h</dd>
+        </div>
+        <div>
+          <dt>Timezone</dt>
+          <dd>{{ data.timezone }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <h2>Next 7 days</h2>
+    <div class="card chart-card">
+      <app-temp-chart [days]="days()" />
+    </div>
+
+    <ul class="day-list">
+      @for (day of days(); track day.date) {
+        <li class="day-row">
+          <span class="day-name">{{ dayName(day.date) }}</span>
+          <span class="day-icon">{{ describe(day.code).icon }}</span>
+          <span class="day-label muted">{{ describe(day.code).label }}</span>
+          <span class="day-temps">
+            <strong>{{ day.max | number: '1.0-0' }}°</strong>
+            <span class="muted">{{ day.min | number: '1.0-0' }}°</span>
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</section>

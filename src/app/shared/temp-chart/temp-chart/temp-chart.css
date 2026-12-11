@@ -1,0 +1,55 @@
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grid {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: #7d8aa3;
+  font-size: 11px;
+}
+
+.day {
+  fill: #9aa7bd;
+  font-size: 12px;
+}
+
+.temp {
+  fill: #ffb347;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.temp.low {
+  fill: #6fb7ff;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line.high {
+  stroke: #ffb347;
+}
+
+.line.low {
+  stroke: #6fb7ff;
+}
+
+.dot.high {
+  fill: #ffb347;
+}
+
+.dot.low {
+  fill: #6fb7ff;
+}
+

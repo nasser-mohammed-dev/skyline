@@ -1,0 +1,159 @@
+
+:host {
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin: 0 0 8px;
+  letter-spacing: -1px;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.search-icon {
+  opacity: 0.7;
+}
+
+.results {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.city-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.city-row:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.city-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.city-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coords {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.star {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.star.active {
+  color: var(--accent);
+}
+
+.state {
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.state.error {
+  color: #ff9a9a;
+}
+
+.saved {
+  margin-top: 40px;
+}
+
+.saved h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.saved-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.saved-card:hover {
+  border-color: var(--accent);
+}
+
+.remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.remove:hover {
+  color: #ff9a9a;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}

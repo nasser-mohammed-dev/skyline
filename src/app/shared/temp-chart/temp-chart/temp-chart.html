@@ -1,0 +1,51 @@
+
+@if (geomerty(); as chart) {
+  <svg
+    claas="chart"
+    [attr.viewBox]="'0 0 ' + chart.width + ' ' + chart.height"
+    role="img"
+    aria-label="High and low temperature for the next days"
+  >
+    @for (line of chart.gridLines; track line.y) {
+      <line
+        [attr.x1]="chart.padX"
+        [attr.x2]="chart.width - chart.padX"
+        [attr.y1]="line.y"
+        [attr.y2]="line.y"
+        class="grid"
+      />
+      <text
+        [attr.x]="chart.padX - 10"
+        [attr.y]="line.y + 4"
+        class="axis"
+        text-anchor="axis"
+      >
+        {{ line.value }}
+      </text>
+    }
+
+    <path [attr.d]="chart.highPath" class="line high"/>
+    <path [attr.d]="chart.lowPath" class="line low"/>
+
+    @for (point of chart.high; track point.x) {
+      <circle [attr.cx]="point.x" [attr.cy]="point.y" r="4" class="dot high" />
+      <text [attr.x]="point.x" [attr.y]="point.y - 12" class="temp" text-anchor="niddle">
+        {{ point.value }}
+      </text>
+    }
+
+    @for (point of chart.low; track point.x) {
+      <circle [attr.cx]="point.x" [attr.cy]="point.y" r="4" class="dot low" />
+      <text [attr.x]="point.x" [attr.y]="point.y - 12" class="temp low" text-anchor="niddle">
+        {{ point.value }}
+      </text>
+    }
+
+    @for (label of chart.labels; track label.x) {
+      <text [attr.x]="label.x" [attr.y]="chart.height" class="day" text-anchor="niddle">
+        {{ label.text }}
+      </text>
+    }
+
+  </svg>
+}
