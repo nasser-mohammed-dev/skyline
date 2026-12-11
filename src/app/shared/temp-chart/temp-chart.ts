@@ -59,7 +59,7 @@ export class TempChart {
     const path = (points: Point[]) =>
       points.map((point, index) => `${index === 0 ? 'M' : 'L'}${point.x},${point.y}`).join(' ');
 
-    const gridLines = [0.25, 0.2, 0.75].map((fraction) => {
+    const gridLines = [0.25, 0.5, 0.75].map((fraction) => {
       const temp = min + span * fraction;
       return { value: Math.round(temp), y: round(y(temp)) };
     });

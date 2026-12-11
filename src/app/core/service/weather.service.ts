@@ -18,7 +18,7 @@ export class WeatherService {
       .set('name', name)
       .set('count', 5)
       .set('language', 'en')
-      .set('formar', 'json');
+      .set('format', 'json');
 
     return this.http
       .get<GeocodingResponse>(GEOCODING_URL, { params })
@@ -32,7 +32,7 @@ export class WeatherService {
       .set('current', 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m')
       .set('daily', 'weather_code,temperature_2m_max,temperature_2m_min')
       .set('timezone', 'auto')
-      .set('forecast', 7)
+      .set('forecast_days', 7)
 
     return this.http.get<ForecastResponse>(FORECAST_URL, { params })
   }

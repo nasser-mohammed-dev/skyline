@@ -28,8 +28,8 @@ export class Forecast {
   protected readonly error = signal<string | null>(null);
 
   protected readonly cityName = toSignal(
-    this.route.queryParamMap.pipe(map((params) => params.get('name') ?? 'Seleced city')),
-    { initialValue: 'Seleceted city' },
+    this.route.queryParamMap.pipe(map((params) => params.get('name') ?? 'Selected city')),
+    { initialValue: 'Selected city' },
   );
 
   protected readonly country = toSignal(
@@ -38,7 +38,7 @@ export class Forecast {
   );
 
   protected readonly coords = toSignal(
-    this.route.queryParamMap.pipe(
+    this.route.paramMap.pipe(
       map((params) => ({
         latitude: Number(params.get('lat')),
         longitude: Number(params.get('lon')),
@@ -48,14 +48,23 @@ export class Forecast {
   );
 
   protected readonly forecast = toSignal(
-    this.route.queryParamMap.pipe(
+    this.route.paramMap.pipe(
       tap(() => {
         this.loading.set(true);
         this.error.set(null);
       }),
       switchMap((params) => {
-        const latitude = Number(params.get('lat'));
-        const longitude = Number(params.get('lon'));
+        const rawLat = params.get('lat');
+        const rawLon = params.get('lon');
+
+        if (rawLat === null || rawLon === null) {
+          this.error.set('That link has no valid location.');
+          this.loading.set(false);
+          return of(null);
+        }
+
+        const latitude = Number(rawLat);
+        const longitude = Number(rawLon);
 
         if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
           this.error.set('That link has no valid location.');
