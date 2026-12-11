@@ -1,4 +1,5 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { cityKey } from '../weather-codes';
 
 export interface SavedCity {
@@ -15,18 +16,27 @@ const STORAGE_KEY = 'skyline.favorites';
   providedIn: 'root',
 })
 export class FavoritesService {
-  private readonly cities = signal<SavedCity[]>(readFromStorage());
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly cities = signal<SavedCity[]>(this.isBrowser ? readFromStorage() : []);
 
   readonly favorites = this.cities.asReadonly();
   readonly count = computed(() => this.cities().length);
 
   constructor() {
     effect(() => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.cities()));
+      const list = this.cities();
+      if (!this.isBrowser) {
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        // storage full or blocked: keep the in-memory state
+      }
     });
   }
 
-  has(city: {latitude: number; longitude: number;}) : boolean {
+  has(city: {latitude: number; longitude: number;}): boolean {
     const key = cityKey(city);
     return this.cities().some((saved) => saved.key === key);
   }
@@ -58,14 +68,15 @@ export class FavoritesService {
 
 }
 
-
 function readFromStorage(): SavedCity[] {
   try {
+    if (typeof localStorage === 'undefined') {
+      return [];
+    }
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? (parsed as SavedCity[]) : [];
   } catch {
-    return []
+    return [];
   }
 }
-
