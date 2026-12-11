@@ -9,7 +9,7 @@ import { dayName, describeWeather } from '../../core/weather-codes';
 
 import { WeatherService } from '../../core/service/weather.service';
 import { FavoritesService } from '../../core/service/favorites.service';
-import { TempChart } from '../../shared/temp-chart/temp-chart/temp-chart';
+import { TempChart } from '../../shared/temp-chart/temp-chart';
 
 
 @Component({

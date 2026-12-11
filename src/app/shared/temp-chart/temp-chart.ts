@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 
-import { DayForecast } from './../../../core/weather.models';
-import { dayName } from '../../../core/weather-codes';
+import { DayForecast } from '../../core/weather.models';
+import { dayName } from '../../core/weather-codes';
 
 interface Point {
   x: number;
