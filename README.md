@@ -4,7 +4,9 @@ A weather app built with Angular: search for a city, look at the current weather
 
 Weather data comes from [Open-Meteo](https://open-meteo.com/), which needs no API key.
 
-**Status: work in progress.** City search, saved cities, the forecast page and its chart all work. Nothing is deployed yet.
+**Live demo:** https://skyline-xi-woad.vercel.app/
+
+City search, saved cities, the forecast page and its chart all work. The project is in active development; the roadmap lists what comes next.
 
 ## Features
 
