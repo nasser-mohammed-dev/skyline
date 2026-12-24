@@ -171,7 +171,7 @@ All weather data comes from [Open-Meteo](https://open-meteo.com/). No API key is
 
 Conditions come back as [WMO weather codes](https://open-meteo.com/en/docs). `src/app/core/weather-codes.ts` maps each code to an English label and an emoji, with an "Unknown" fallback for codes it does not list.
 
-Open-Meteo is free for non-commercial use and asks for attribution. Check their terms before deploying this anywhere public.
+Open-Meteo is free for non-commercial use and asks for attribution. This deployment is non-commercial; check their terms before using the app commercially.
 
 ## Testing
 
@@ -195,4 +195,3 @@ They are still the CLI scaffolds: each one creates the component or service and 
 - A °C / °F toggle. The API is called in Celsius and km/h today.
 - A forecast URL that reads well on its own: the city name comes from the query string, so a bare `/city/<lat>/<lon>` link has no name to show.
 - "Use my location" through the browser geolocation API.
-- Deployment. The SSR output needs a Node host or an adapter for whichever platform you pick.
